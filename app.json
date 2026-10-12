@@ -10,7 +10,7 @@
       "supportsTablet": true
     },
     "android": {
-      "package": "com.fitlifeplus.app",
+      "package": "com.fitt.myfittlife",
       "versionCode": 1,
       "adaptiveIcon": {
         "backgroundColor": "#000000",
