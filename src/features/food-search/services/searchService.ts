@@ -1,8 +1,16 @@
 import { FoodSearchResult } from '../../../types/food';
-import { nutritionAdapter } from '../../../api/nutrition/adapters/OpenFoodFactsAdapter';
+import { verifiedNutritionAdapter } from '../../../api/nutrition/adapters/VerifiedFoodsAdapter';
 
 export const searchService = {
   async search(query: string): Promise<FoodSearchResult[]> {
-    return nutritionAdapter.searchFoods(query);
+    return verifiedNutritionAdapter.searchFoods(query);
+  },
+
+  getPopular(category?: string): FoodSearchResult[] {
+    return verifiedNutritionAdapter.getPopularFoods(category);
+  },
+
+  getCategories(): string[] {
+    return verifiedNutritionAdapter.getCategories();
   },
 };

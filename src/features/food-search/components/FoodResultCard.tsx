@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { FoodSearchResult } from '../../../types/food';
-import { Colors, Spacing, BorderRadius, Typography } from '../../../constants/theme';
+import { Spacing, BorderRadius, Typography, useThemeColors } from '../../../constants/theme';
 import { Badge } from '../../../components/ui/Badge';
 
 interface FoodResultCardProps {
@@ -11,28 +11,39 @@ interface FoodResultCardProps {
 
 export const FoodResultCard: React.FC<FoodResultCardProps> = ({ item, onSelect }) => {
   const { macrosPer100g } = item;
+  const colors = useThemeColors();
 
   return (
     <TouchableOpacity
-      style={styles.container}
+      style={[
+        styles.container,
+        {
+          backgroundColor: colors.surface,
+          borderColor: colors.border,
+        },
+      ]}
       onPress={() => onSelect(item)}
       activeOpacity={0.7}
     >
       <View style={styles.header}>
         <View style={styles.titleContainer}>
-          <Text style={styles.name} numberOfLines={2}>
+          <Text style={[styles.name, { color: colors.textPrimary }]} numberOfLines={2}>
             {item.name}
           </Text>
           {Boolean(item.brand) && (
-            <Text style={styles.brand} numberOfLines={1}>
+            <Text style={[styles.brand, { color: colors.textSecondary }]} numberOfLines={1}>
               {item.brand}
             </Text>
           )}
         </View>
 
         <View style={styles.caloriesContainer}>
-          <Text style={styles.caloriesValue}>{macrosPer100g.calories}</Text>
-          <Text style={styles.caloriesUnit}>kcal / 100g</Text>
+          <Text style={[styles.caloriesValue, { color: colors.calories }]}>
+            {macrosPer100g.calories}
+          </Text>
+          <Text style={[styles.caloriesUnit, { color: colors.textMuted }]}>
+            kcal / 100g
+          </Text>
         </View>
       </View>
 
@@ -40,17 +51,17 @@ export const FoodResultCard: React.FC<FoodResultCardProps> = ({ item, onSelect }
         <Badge
           label="P:"
           value={`${macrosPer100g.proteinG}g`}
-          color={Colors.protein}
+          color={colors.protein}
         />
         <Badge
           label="C:"
           value={`${macrosPer100g.carbsG}g`}
-          color={Colors.carbs}
+          color={colors.carbs}
         />
         <Badge
           label="G:"
           value={`${macrosPer100g.fatG}g`}
-          color={Colors.fat}
+          color={colors.fat}
         />
       </View>
     </TouchableOpacity>
@@ -59,12 +70,10 @@ export const FoodResultCard: React.FC<FoodResultCardProps> = ({ item, onSelect }
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: Colors.surface,
     padding: Spacing.md,
     borderRadius: BorderRadius.md,
     marginBottom: Spacing.sm,
     borderWidth: 1,
-    borderColor: Colors.border,
   },
   header: {
     flexDirection: 'row',
@@ -79,11 +88,9 @@ const styles = StyleSheet.create({
   name: {
     ...Typography.body,
     fontWeight: '600',
-    color: Colors.textPrimary,
   },
   brand: {
     ...Typography.caption,
-    color: Colors.textSecondary,
     marginTop: 2,
   },
   caloriesContainer: {
@@ -92,12 +99,10 @@ const styles = StyleSheet.create({
   caloriesValue: {
     fontSize: 18,
     fontWeight: '700',
-    color: Colors.calories,
   },
   caloriesUnit: {
     ...Typography.caption,
     fontSize: 10,
-    color: Colors.textMuted,
   },
   macrosRow: {
     flexDirection: 'row',

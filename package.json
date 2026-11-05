@@ -31,7 +31,8 @@
     "test:calculator": "node scripts/test-nutrition-calculator.cjs",
     "test:features": "node scripts/test-sprint-features.cjs",
     "test:exercise": "node scripts/test-exercise-api-and-clean-state.cjs",
-    "test": "npm run test:macros && npm run test:sprint2 && npm run test:calculator && npm run test:features && npm run test:exercise"
+    "test:verified": "node scripts/test-verified-foods.cjs",
+    "test": "npm run test:macros && npm run test:sprint2 && npm run test:calculator && npm run test:features && npm run test:exercise && npm run test:verified"
   },
   "private": true
 }

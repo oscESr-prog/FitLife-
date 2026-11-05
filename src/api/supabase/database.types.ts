@@ -289,6 +289,48 @@ export interface Database {
         };
         Relationships: [];
       };
+      verified_foods: {
+        Row: {
+          id: string;
+          name: string;
+          category: string;
+          brand: string | null;
+          serving_size_g: number;
+          calories: number;
+          protein: number;
+          carbs: number;
+          fat: number;
+          keywords: string[];
+          created_at: string;
+        };
+        Insert: {
+          id: string;
+          name: string;
+          category: string;
+          brand?: string | null;
+          serving_size_g?: number;
+          calories: number;
+          protein: number;
+          carbs: number;
+          fat: number;
+          keywords?: string[];
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          name?: string;
+          category?: string;
+          brand?: string | null;
+          serving_size_g?: number;
+          calories?: number;
+          protein?: number;
+          carbs?: number;
+          fat?: number;
+          keywords?: string[];
+          created_at?: string;
+        };
+        Relationships: [];
+      };
     };
     Views: {
       [_ in never]: never;
