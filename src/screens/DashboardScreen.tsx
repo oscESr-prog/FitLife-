@@ -5,13 +5,13 @@ import {
   StyleSheet,
   ScrollView,
   RefreshControl,
-  SafeAreaView,
   TouchableOpacity,
-  Alert,
   Modal,
   KeyboardAvoidingView,
   Platform,
+  StatusBar as RNStatusBar,
 } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useNavigation } from '@react-navigation/native';
 import { MainStackParamList } from '../types/navigation';
@@ -32,6 +32,9 @@ import { SocialView } from '../components/social/SocialView';
 import { ProgressView } from '../components/progress/ProgressView';
 import { ExerciseView } from '../components/exercise/ExerciseView';
 import { SettingsView } from '../components/settings/SettingsView';
+import { showCustomAlert, showToastNotification } from '../stores/useNotificationStore';
+import { FloatingAssistantButton } from '../components/ai/FloatingAssistantButton';
+import { AssistantBottomSheet } from '../components/ai/AssistantBottomSheet';
 import { Input } from '../components/ui/Input';
 import { Button } from '../components/ui/Button';
 import { Badge } from '../components/ui/Badge';
@@ -42,6 +45,12 @@ import { useSessionStore } from '../stores/useSessionStore';
 import { ExpoSecureStoreAdapter } from '../api/supabase/storage';
 
 export const DashboardScreen: React.FC = () => {
+  const insets = useSafeAreaInsets();
+  const safeTopPadding =
+    Platform.OS === 'android'
+      ? Math.max(insets.top, RNStatusBar.currentHeight || 28)
+      : insets.top;
+
   const colors = useThemeColors();
   const { themeMode, toggleTheme } = useThemeStore();
   const navigation = useNavigation<NativeStackNavigationProp<MainStackParamList>>();
@@ -128,7 +137,7 @@ export const DashboardScreen: React.FC = () => {
   const handleSaveEdit = async () => {
     if (!editingItem) return;
     if (editGramsNumber <= 0) {
-      Alert.alert('Porción inválida', 'La cantidad debe ser mayor a 0 gramos.');
+      showCustomAlert('Porción inválida', 'La cantidad debe ser mayor a 0 gramos.', undefined, 'warning');
       return;
     }
 
@@ -138,16 +147,19 @@ export const DashboardScreen: React.FC = () => {
         newQty: editGramsNumber,
       });
       closeEditModal();
+      showToastNotification('Actualizado', 'Porción actualizada correctamente.', 'success');
     } catch (err: any) {
-      Alert.alert(
+      showCustomAlert(
         'Error al actualizar',
-        err?.message || 'No se pudo actualizar la porción del alimento.'
+        err?.message || 'No se pudo actualizar la porción del alimento.',
+        undefined,
+        'error'
       );
     }
   };
 
   const handleDeleteItem = (item: MealItem) => {
-    Alert.alert(
+    showCustomAlert(
       'Eliminar Alimento',
       `¿Deseas eliminar "${item.name}"?`,
       [
@@ -158,15 +170,19 @@ export const DashboardScreen: React.FC = () => {
           onPress: async () => {
             try {
               await deleteMealItemMutation.mutateAsync(item.id);
+              showToastNotification('Eliminado', `"${item.name}" ha sido eliminado.`, 'info');
             } catch (err: any) {
-              Alert.alert(
+              showCustomAlert(
                 'Error',
-                err?.message || 'No se pudo eliminar el alimento.'
+                err?.message || 'No se pudo eliminar el alimento.',
+                undefined,
+                'error'
               );
             }
           },
         },
-      ]
+      ],
+      'warning'
     );
   };
 
@@ -179,14 +195,14 @@ export const DashboardScreen: React.FC = () => {
 
   const handleSignOut = () => {
     setProfileModalVisible(false);
-    Alert.alert('Cerrar Sesión', '¿Estás seguro de que deseas salir de FitLife+?', [
+    showCustomAlert('Cerrar Sesión', '¿Estás seguro de que deseas salir de FitLife+?', [
       { text: 'Cancelar', style: 'cancel' },
       {
         text: 'Cerrar Sesión',
         style: 'destructive',
         onPress: () => signOut(),
       },
-    ]);
+    ], 'warning');
   };
 
   const isToday = selectedDate === formatDateToISO(new Date());
@@ -206,7 +222,15 @@ export const DashboardScreen: React.FC = () => {
   );
 
   return (
-    <SafeAreaView style={[styles.safeArea, { backgroundColor: colors.background }]}>
+    <View
+      style={[
+        styles.safeArea,
+        {
+          backgroundColor: colors.background,
+          paddingTop: safeTopPadding,
+        },
+      ]}
+    >
       {/* 1. SECCIÓN PRINCIPAL SEGÚN TAB ACTIVO */}
       {activeTab === 'plan' && (
         <>
@@ -318,7 +342,11 @@ export const DashboardScreen: React.FC = () => {
                   profileGoals={summary.profileGoals}
                   onEditGoals={() => navigation.navigate('Onboarding')}
                   onFinishDay={() =>
-                    Alert.alert('Día Finalizado', '¡Tus metas diarias han sido guardadas con éxito!')
+                    showToastNotification(
+                      'Día Finalizado',
+                      '¡Tus metas diarias han sido guardadas con éxito!',
+                      'success'
+                    )
                   }
                 />
 
@@ -579,6 +607,10 @@ export const DashboardScreen: React.FC = () => {
         />
       )}
 
+      {/* ASISTENTE VIRTUAL FLOTANTE (PEQUEÑO FIT / PEQUEÑA FIT) + HOJA GOOGLE ASSISTANT */}
+      <FloatingAssistantButton />
+      <AssistantBottomSheet />
+
       {/* 2. BARRA DE NAVEGACIÓN INFERIOR (PLAN, EJERCICIO, SOCIAL, PROGRESO, COACH) */}
       <BottomNavBar activeTab={activeTab} onTabChange={setActiveTab} />
 
@@ -761,7 +793,7 @@ export const DashboardScreen: React.FC = () => {
           </View>
         </View>
       </Modal>
-    </SafeAreaView>
+    </View>
   );
 };
 
@@ -776,7 +808,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     paddingHorizontal: 16,
-    paddingTop: Platform.OS === 'android' ? 12 : 4,
+    paddingTop: 8,
     paddingBottom: 6,
     backgroundColor: '#000000',
   },

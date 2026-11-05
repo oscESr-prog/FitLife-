@@ -8,14 +8,16 @@ import {
   TouchableOpacity,
   Modal,
   TextInput,
-  Alert,
   ActivityIndicator,
   RefreshControl,
+  KeyboardAvoidingView,
+  Platform,
 } from 'react-native';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useThemeColors } from '../../constants/theme';
 import { socialService, SocialPost, CreatePostInput } from '../../services/socialService';
 import { Icon } from '../ui/Icon';
+import { showCustomAlert, showToastNotification } from '../../stores/useNotificationStore';
 
 // ============================================================
 // Helpers
@@ -32,10 +34,11 @@ function timeAgo(isoDate: string): string {
   return `${d} d`;
 }
 
-function postTypeLabel(type: string): string {
+function postTypeLabel(type: string, hasImage?: boolean): string {
   if (type === 'receta') return 'Receta';
   if (type === 'comentario') return 'Opinión';
-  return 'Foto';
+  if (type === 'foto' && hasImage) return 'Foto';
+  return 'Opinión';
 }
 
 // Avatar placeholder con iniciales
@@ -78,9 +81,8 @@ export const SocialView: React.FC = () => {
 
   // Estado del modal de creación
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [postType, setPostType] = useState<'foto' | 'receta' | 'comentario'>('foto');
+  const [postType, setPostType] = useState<'comentario' | 'receta'>('comentario');
   const [captionText, setCaptionText] = useState('');
-  const [imageUrl, setImageUrl] = useState('');
 
   // ── Fetch del feed global ──
   const {
@@ -101,11 +103,12 @@ export const SocialView: React.FC = () => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['social_feed'] });
       setCaptionText('');
-      setImageUrl('');
+      setPostType('comentario');
       setIsModalOpen(false);
+      showToastNotification('Publicado', 'Tu publicación ya está visible en la comunidad.', 'success');
     },
     onError: (err: Error) => {
-      Alert.alert('Error', err.message);
+      showCustomAlert('Error', err.message, undefined, 'error');
     },
   });
 
@@ -165,7 +168,7 @@ export const SocialView: React.FC = () => {
   );
 
   const handleReportPost = useCallback((_postId: string) => {
-    Alert.alert(
+    showCustomAlert(
       'Reportar contenido',
       '¿Deseas reportar esta publicación por infringir las normas comunitarias o contenido inapropiado?',
       [
@@ -174,24 +177,26 @@ export const SocialView: React.FC = () => {
           text: 'Reportar',
           style: 'destructive',
           onPress: () => {
-            Alert.alert(
+            showToastNotification(
               'Reporte enviado',
-              'Gracias por colaborar con una comunidad segura. Nuestro equipo revisará la publicación en un plazo máximo de 24 horas.'
+              'Gracias por colaborar. Nuestro equipo revisará la publicación en un plazo de 24 horas.',
+              'success'
             );
           },
         },
-      ]
+      ],
+      'warning'
     );
   }, []);
 
   const handleCreatePost = () => {
     if (!captionText.trim()) {
-      Alert.alert('Falta contenido', 'Escribe algo antes de publicar.');
+      showCustomAlert('Falta contenido', 'Escribe algo antes de publicar.', undefined, 'warning');
       return;
     }
     createMutation.mutate({
       caption: captionText.trim(),
-      image_url: imageUrl.trim() || null,
+      image_url: null,
       post_type: postType,
     });
   };
@@ -261,7 +266,10 @@ export const SocialView: React.FC = () => {
         animationType="slide"
         onRequestClose={() => setIsModalOpen(false)}
       >
-        <View style={styles.modalOverlay}>
+        <KeyboardAvoidingView
+          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+          style={styles.modalOverlay}
+        >
           <View style={[styles.modalCard, { backgroundColor: colors.surface, borderColor: colors.border }]}>
             {/* Título */}
             <View style={styles.modalHeader}>
@@ -273,7 +281,7 @@ export const SocialView: React.FC = () => {
 
             {/* Selector tipo */}
             <View style={[styles.typeRow, { backgroundColor: colors.surfaceSecondary, borderRadius: 10 }]}>
-              {(['foto', 'receta', 'comentario'] as const).map((t) => (
+              {(['comentario', 'receta'] as const).map((t) => (
                 <TouchableOpacity
                   key={t}
                   style={[
@@ -289,7 +297,7 @@ export const SocialView: React.FC = () => {
                       postType === t && { color: colors.textInverse, fontWeight: '700' },
                     ]}
                   >
-                    {postTypeLabel(t)}
+                    {t === 'receta' ? 'Receta' : 'Opinión'}
                   </Text>
                 </TouchableOpacity>
               ))}
@@ -304,9 +312,7 @@ export const SocialView: React.FC = () => {
               placeholder={
                 postType === 'receta'
                   ? 'Comparte una receta saludable con macros...'
-                  : postType === 'comentario'
-                  ? 'Comparte tu opinión fit con la comunidad...'
-                  : 'Comparte tu sesión, logro o progreso...'
+                  : 'Comparte tu opinión fit con la comunidad...'
               }
               placeholderTextColor={colors.textMuted}
               multiline
@@ -315,22 +321,6 @@ export const SocialView: React.FC = () => {
               onChangeText={setCaptionText}
               textAlignVertical="top"
             />
-
-            {/* URL imagen opcional */}
-            {postType !== 'comentario' && (
-              <TextInput
-                style={[
-                  styles.urlInput,
-                  { backgroundColor: colors.surfaceSecondary, color: colors.textPrimary, borderColor: colors.border },
-                ]}
-                placeholder="URL de imagen (opcional)"
-                placeholderTextColor={colors.textMuted}
-                value={imageUrl}
-                onChangeText={setImageUrl}
-                autoCapitalize="none"
-                keyboardType="url"
-              />
-            )}
 
             {/* Botones */}
             <View style={styles.modalBtns}>
@@ -355,7 +345,7 @@ export const SocialView: React.FC = () => {
               </TouchableOpacity>
             </View>
           </View>
-        </View>
+        </KeyboardAvoidingView>
       </Modal>
     </View>
   );
@@ -407,7 +397,7 @@ const PostCard: React.FC<PostCardProps> = ({ post, colors, onReact, onReport }) 
         <View style={styles.cardMeta}>
           <Text style={[styles.cardAuthor, { color: colors.textPrimary }]}>{post.author_name}</Text>
           <Text style={[styles.cardTime, { color: colors.textMuted }]}>
-            {postTypeLabel(post.post_type)} · {timeAgo(post.created_at)}
+            {postTypeLabel(post.post_type, Boolean(post.image_url))} · {timeAgo(post.created_at)}
           </Text>
         </View>
         <TouchableOpacity
@@ -638,14 +628,7 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     padding: 12,
     fontSize: 14,
-    minHeight: 96,
-    borderWidth: StyleSheet.hairlineWidth,
-    marginBottom: 12,
-  },
-  urlInput: {
-    borderRadius: 10,
-    padding: 12,
-    fontSize: 13,
+    minHeight: 100,
     borderWidth: StyleSheet.hairlineWidth,
     marginBottom: 16,
   },

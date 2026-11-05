@@ -32,7 +32,10 @@
     "test:features": "node scripts/test-sprint-features.cjs",
     "test:exercise": "node scripts/test-exercise-api-and-clean-state.cjs",
     "test:verified": "node scripts/test-verified-foods.cjs",
-    "test": "npm run test:macros && npm run test:sprint2 && npm run test:calculator && npm run test:features && npm run test:exercise && npm run test:verified"
+    "test:measurements": "node scripts/test-measurements.cjs",
+    "test:notifications": "node scripts/test-notifications.cjs",
+    "test:pequeno-fit": "node scripts/test-pequeno-fit-security.cjs",
+    "test": "npm run test:macros && npm run test:sprint2 && npm run test:calculator && npm run test:features && npm run test:exercise && npm run test:verified && npm run test:measurements && npm run test:notifications && npm run test:pequeno-fit"
   },
   "private": true
 }

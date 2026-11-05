@@ -5,9 +5,11 @@ import {
   FlatList,
   StyleSheet,
   TouchableOpacity,
-  SafeAreaView,
   ScrollView,
+  Platform,
+  StatusBar as RNStatusBar,
 } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { MainStackParamList } from '../../../types/navigation';
 import { FoodSearchResult } from '../../../types/food';
@@ -25,6 +27,12 @@ import { getTodayDateString } from '../../../utils/date';
 type Props = NativeStackScreenProps<MainStackParamList, 'SearchFood'>;
 
 export const SearchFoodScreen: React.FC<Props> = ({ route, navigation }) => {
+  const insets = useSafeAreaInsets();
+  const safeTopPadding =
+    Platform.OS === 'android'
+      ? Math.max(insets.top, RNStatusBar.currentHeight || 28)
+      : insets.top;
+
   const colors = useThemeColors();
   const defaultMealType = route.params?.mealType || 'breakfast';
   const defaultDate = route.params?.date || getTodayDateString();
@@ -79,7 +87,15 @@ export const SearchFoodScreen: React.FC<Props> = ({ route, navigation }) => {
   );
 
   return (
-    <SafeAreaView style={[styles.safeArea, { backgroundColor: colors.background }]}>
+    <View
+      style={[
+        styles.safeArea,
+        {
+          backgroundColor: colors.background,
+          paddingTop: safeTopPadding,
+        },
+      ]}
+    >
       <View style={[styles.container, { backgroundColor: colors.background }]}>
         <View style={styles.searchHeader}>
           <Input
@@ -190,7 +206,7 @@ export const SearchFoodScreen: React.FC<Props> = ({ route, navigation }) => {
           />
         )}
       </View>
-    </SafeAreaView>
+    </View>
   );
 };
 
