@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        var storedScheme = localStorage.getItem('color-scheme');
+        if (storedScheme === 'light' || storedScheme === 'dark') {
+          document.querySelector('meta[name="color-scheme"]').content = storedScheme;
+        }
+      } catch (e) {}
+    </script>
+    <title>FitLife+ — Nutrición Inteligente, Progreso y Compras en México</title>
+    <meta
+      name="description"
+      content="FitLife+: blog de alimentación y recomendaciones, analítica avanzada, predicciones de progreso, compras reales en tiendas de México con etiquetas NOM-051, tu despensa y recetas saludables con IA."
+    />
+    <meta name="theme-color" content="#000000" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="FitLife+" />
+
+    <!-- OpenGraph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:title" content="FitLife+ — Nutrición Inteligente y Progreso" />
+    <meta
+      property="og:description"
+      content="Artículos de nutrición, gráficas históricas, predicciones, Top de alimentos, Score Nutricional, compras en México con NOM-051, Mi Despensa y Chef IA."
+    />
+    <meta property="og:image" content="/icon-512x512.png" />
+
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

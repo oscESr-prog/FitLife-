@@ -1,0 +1,413 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   FitLife+ Web — Design Tokens & Modern Web Guidance Styles
+   ========================================================================== */
+
+:root {
+  /* Light mode raw tokens (FitLife+ LightThemeColors) */
+  --fl-bg-light: #ffffff;
+  --fl-surface-light: #f4f4f6;
+  --fl-surface-secondary-light: #e4e4e7;
+  --fl-surface-elevated-light: #ffffff;
+  --fl-text-primary-light: #000000;
+  --fl-text-secondary-light: #52525b;
+  --fl-text-muted-light: #71717a;
+  --fl-text-inverse-light: #ffffff;
+  --fl-border-light: #e4e4e7;
+  --fl-accent-light: #000000;
+  --fl-protein-light: #dc2626;
+  --fl-carbs-light: #16a34a;
+  --fl-fat-light: #2563eb;
+  --fl-warning-light: #d97706;
+  --fl-success-light: #16a34a;
+  --fl-danger-light: #dc2626;
+  --fl-info-light: #2563eb;
+
+  /* Dark mode raw tokens (FitLife+ DarkThemeColors) */
+  --fl-bg-dark: #000000;
+  --fl-surface-dark: #121214;
+  --fl-surface-secondary-dark: #242426;
+  --fl-surface-elevated-dark: #1c1c1e;
+  --fl-text-primary-dark: #ffffff;
+  --fl-text-secondary-dark: #a1a1aa;
+  --fl-text-muted-dark: #8e8e93;
+  --fl-text-inverse-dark: #000000;
+  --fl-border-dark: #27272a;
+  --fl-accent-dark: #ffffff;
+  --fl-protein-dark: #ff453a;
+  --fl-carbs-dark: #30d158;
+  --fl-fat-dark: #0a84ff;
+  --fl-warning-dark: #f5ba13;
+  --fl-success-dark: #30d158;
+  --fl-danger-dark: #ff453a;
+  --fl-info-dark: #0a84ff;
+
+  /* Base semantic values (fallback for browsers without light-dark()) */
+  --fl-bg: var(--fl-bg-light);
+  --fl-surface: var(--fl-surface-light);
+  --fl-surface-secondary: var(--fl-surface-secondary-light);
+  --fl-surface-elevated: var(--fl-surface-elevated-light);
+  --fl-text-primary: var(--fl-text-primary-light);
+  --fl-text-secondary: var(--fl-text-secondary-light);
+  --fl-text-muted: var(--fl-text-muted-light);
+  --fl-text-inverse: var(--fl-text-inverse-light);
+  --fl-border: var(--fl-border-light);
+  --fl-accent: var(--fl-accent-light);
+  --fl-protein: var(--fl-protein-light);
+  --fl-carbs: var(--fl-carbs-light);
+  --fl-fat: var(--fl-fat-light);
+  --fl-warning: var(--fl-warning-light);
+  --fl-success: var(--fl-success-light);
+  --fl-danger: var(--fl-danger-light);
+  --fl-info: var(--fl-info-light);
+  --fl-scrollbar-track: #f4f4f6;
+  --fl-scrollbar-thumb: #71717a;
+
+  @media (prefers-color-scheme: dark) {
+    --fl-bg: var(--fl-bg-dark);
+    --fl-surface: var(--fl-surface-dark);
+    --fl-surface-secondary: var(--fl-surface-secondary-dark);
+    --fl-surface-elevated: var(--fl-surface-elevated-dark);
+    --fl-text-primary: var(--fl-text-primary-dark);
+    --fl-text-secondary: var(--fl-text-secondary-dark);
+    --fl-text-muted: var(--fl-text-muted-dark);
+    --fl-text-inverse: var(--fl-text-inverse-dark);
+    --fl-border: var(--fl-border-dark);
+    --fl-accent: var(--fl-accent-dark);
+    --fl-protein: var(--fl-protein-dark);
+    --fl-carbs: var(--fl-carbs-dark);
+    --fl-fat: var(--fl-fat-dark);
+    --fl-warning: var(--fl-warning-dark);
+    --fl-success: var(--fl-success-dark);
+    --fl-danger: var(--fl-danger-dark);
+    --fl-info: var(--fl-info-dark);
+    --fl-scrollbar-track: #121214;
+    --fl-scrollbar-thumb: #52525b;
+  }
+
+  /* Modern light-dark() driven automatically by computed color-scheme */
+  @supports (color: light-dark(white, black)) {
+    --fl-bg: light-dark(var(--fl-bg-light), var(--fl-bg-dark));
+    --fl-surface: light-dark(var(--fl-surface-light), var(--fl-surface-dark));
+    --fl-surface-secondary: light-dark(var(--fl-surface-secondary-light), var(--fl-surface-secondary-dark));
+    --fl-surface-elevated: light-dark(var(--fl-surface-elevated-light), var(--fl-surface-elevated-dark));
+    --fl-text-primary: light-dark(var(--fl-text-primary-light), var(--fl-text-primary-dark));
+    --fl-text-secondary: light-dark(var(--fl-text-secondary-light), var(--fl-text-secondary-dark));
+    --fl-text-muted: light-dark(var(--fl-text-muted-light), var(--fl-text-muted-dark));
+    --fl-text-inverse: light-dark(var(--fl-text-inverse-light), var(--fl-text-inverse-dark));
+    --fl-border: light-dark(var(--fl-border-light), var(--fl-border-dark));
+    --fl-accent: light-dark(var(--fl-accent-light), var(--fl-accent-dark));
+    --fl-protein: light-dark(var(--fl-protein-light), var(--fl-protein-dark));
+    --fl-carbs: light-dark(var(--fl-carbs-light), var(--fl-carbs-dark));
+    --fl-fat: light-dark(var(--fl-fat-light), var(--fl-fat-dark));
+    --fl-warning: light-dark(var(--fl-warning-light), var(--fl-warning-dark));
+    --fl-success: light-dark(var(--fl-success-light), var(--fl-success-dark));
+    --fl-danger: light-dark(var(--fl-danger-light), var(--fl-danger-dark));
+    --fl-info: light-dark(var(--fl-info-light), var(--fl-info-dark));
+    --fl-scrollbar-track: light-dark(#f4f4f6, #121214);
+    --fl-scrollbar-thumb: light-dark(#71717a, #71717a);
+  }
+
+  /* MANDATORY: Follow system preference by default, sync with <meta name="color-scheme"> */
+  color-scheme: light dark;
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  accent-color: var(--fl-carbs);
+  scrollbar-color: var(--fl-scrollbar-thumb) var(--fl-scrollbar-track);
+}
+
+/* Fallback for browsers without scrollbar-color */
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--fl-scrollbar-track);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--fl-scrollbar-thumb);
+    border-radius: 9999px;
+  }
+}
+
+html,
+body {
+  background-color: var(--fl-bg);
+  color: var(--fl-text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  margin: 0;
+  min-block-size: 100dvh;
+}
+
+/* Accessible Focus Ring */
+:where(a:any-link, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2.5px solid var(--fl-fat);
+  outline-offset: 2px;
+}
+
+/* Prevent iOS zoom on form inputs & enforce comfortable touch targets */
+input:not([type='checkbox']):not([type='radio']),
+select,
+textarea {
+  font: inherit;
+  font-size: max(1rem, 1em);
+}
+
+@media (pointer: coarse) {
+  input:not([type='checkbox']):not([type='radio']),
+  select,
+  button {
+    min-block-size: 44px;
+  }
+}
+
+/* Canonical Visually Hidden Utility */
+.visually-hidden {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Accessible Skip Link */
+.skip-link {
+  position: fixed;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 1000;
+  padding: 0.65rem 1.1rem;
+  border-radius: 0.75rem;
+  background-color: var(--fl-accent);
+  color: var(--fl-text-inverse);
+  font-weight: 700;
+  text-decoration: none;
+  transform: translateY(-180%);
+  transition: transform 0.15s ease;
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   Native Modal <dialog> + Backdrop Scroll Containment
+   ========================================================================== */
+dialog.fl-dialog {
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--fl-border);
+  border-radius: 1.25rem;
+  background-color: var(--fl-surface-elevated);
+  color: var(--fl-text-primary);
+  inline-size: min(94dvw, 40rem);
+  max-block-size: 90dvh;
+  overflow: hidden;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+}
+
+dialog.fl-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.fl-dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0.68);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* ==========================================================================
+   Responsive Data Tables (Container Queries + Sticky Headers)
+   ========================================================================== */
+.fl-table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+  border-radius: 1rem;
+  border: 1px solid var(--fl-border);
+  background-color: var(--fl-surface);
+}
+
+.fl-table {
+  inline-size: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.9rem;
+}
+
+.fl-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background-color: var(--fl-surface-elevated);
+}
+
+.fl-table th,
+.fl-table td {
+  padding: 0.75rem 1rem;
+  border-block-end: 1px solid var(--fl-border);
+  text-align: start;
+}
+
+.fl-table tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  background-color: var(--fl-surface);
+  font-weight: 600;
+}
+
+@container (width < 560px) {
+  .fl-table--stack,
+  .fl-table--stack thead,
+  .fl-table--stack tbody,
+  .fl-table--stack tr,
+  .fl-table--stack th,
+  .fl-table--stack td {
+    display: block;
+  }
+
+  .fl-table--stack thead {
+    display: none;
+  }
+
+  .fl-table--stack tbody tr {
+    margin: 0.75rem;
+    border: 1px solid var(--fl-border);
+    border-radius: 0.75rem;
+    background-color: var(--fl-surface-elevated);
+    overflow: hidden;
+  }
+
+  .fl-table--stack tbody th {
+    position: sticky;
+    inset-block-start: 0;
+    background-color: var(--fl-surface-secondary);
+    border-block-end: 1px solid var(--fl-border);
+  }
+
+  .fl-table--stack tbody td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .fl-table--stack tbody td::before {
+    content: attr(data-label);
+    color: var(--fl-text-secondary);
+    font-weight: 600;
+    font-size: 0.8rem;
+  }
+}
+
+/* ==========================================================================
+   Popover Navbar Fallback & Animation
+   ========================================================================== */
+@supports not selector(:popover-open) {
+  [popover]:not(.\:popover-open) {
+    display: none;
+  }
+}
+
+.fl-mobile-popover[popover] {
+  position: fixed;
+  inset: auto;
+  inset-block-start: 4.5rem;
+  inset-inline-end: 1rem;
+  inline-size: min(86dvw, 21rem);
+  max-block-size: calc(100dvh - 5.5rem);
+  overflow: auto;
+  margin: 0;
+  padding: 1rem;
+  border-radius: 1rem;
+  border: 1px solid var(--fl-border);
+  background-color: var(--fl-surface-elevated);
+  color: var(--fl-text-primary);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+.fl-mobile-popover[popover]:is(:popover-open, .\:popover-open) {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* NOM-051 Octagon Badge */
+.nom051-octagon {
+  clip-path: polygon(29% 0%, 71% 0%, 100% 29%, 100% 71%, 71% 100%, 29% 100%, 0% 71%, 0% 29%);
+  background-color: #09090b;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1.5px #09090b;
+}
+
+/* Surface helpers matching FitLife+ Design System */
+.fl-card {
+  background-color: var(--fl-surface);
+  border: 1px solid var(--fl-border);
+  border-radius: 1.25rem;
+}
+
+.fl-card-elevated {
+  background-color: var(--fl-surface-elevated);
+  border: 1px solid var(--fl-border);
+  border-radius: 1.25rem;
+}
+
+.fl-btn-primary {
+  background-color: var(--fl-accent);
+  color: var(--fl-text-inverse);
+  font-weight: 700;
+  border-radius: 0.85rem;
+  transition: opacity 0.15s ease, transform 0.12s ease;
+}
+
+.fl-btn-primary:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.fl-btn-primary:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.fl-btn-secondary {
+  background-color: var(--fl-surface-secondary);
+  color: var(--fl-text-primary);
+  border: 1px solid var(--fl-border);
+  font-weight: 600;
+  border-radius: 0.85rem;
+  transition: opacity 0.15s ease;
+}
+
+.fl-btn-secondary:hover:not(:disabled) {
+  opacity: 0.88;
+}
+
+/* Reduced Motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
